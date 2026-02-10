@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>TaoHeng canon</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #001a1a, #000000 70%);
+            color: #ffffff;
+            font-family: "Trebuchet MS", Arial, sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(1px 1px at 20% 30%, #3fffdc, transparent),
+                radial-gradient(1px 1px at 80% 70%, #3fffdc, transparent),
+                radial-gradient(1px 1px at 50% 10%, #ffffff, transparent),
+                radial-gradient(1px 1px at 10% 80%, #ffffff, transparent);
+            background-size: 200px 200px;
+            opacity: 0.35;
+            pointer-events: none;
+            animation: stars 20s linear infinite;
+        }
+
+        @keyframes stars {
+            from { background-position: 0 0; }
+            to { background-position: 400px 400px; }
+        }
+
+        header {
+            margin-top: 30px;
+            font-size: 2.8rem;
+            color: #3fffdc;
+            text-shadow:
+                0 0 8px #3fffdc,
+                0 0 20px rgba(63,255,220,0.6);
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            margin-top: 40px;
+            font-size: 3.2rem;
+            color: #3fffdc;
+            text-shadow:
+                0 0 10px #3fffdc,
+                0 0 30px rgba(63,255,220,0.8);
+            animation: pulse 1.6s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.75; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .shrine-box {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            border: 2px solid rgba(63,255,220,0.6);
+            border-radius: 20px;
+            background: rgba(0, 30, 30, 0.55);
+            box-shadow:
+                0 0 25px rgba(63,255,220,0.4),
+                inset 0 0 15px rgba(63,255,220,0.2);
+        }
+
+        .shrine-box p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .music-button {
+            margin-top: 25px;
+            padding: 12px 28px;
+            font-size: 1rem;
+            color: #001a1a;
+            background-color: #3fffdc;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow:
+                0 0 15px rgba(63,255,220,0.8);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .music-button:hover {
+            transform: scale(1.05);
+            box-shadow:
+                0 0 25px rgba(63,255,220,1);
+        }
+
+        .gif-container {
+            margin: 40px 0;
+        }
+
+        .gif-container img {
+            max-width: 280px;
+            border-radius: 15px;
+            box-shadow:
+                0 0 20px rgba(63,255,220,0.8),
+                0 0 40px rgba(63,255,220,0.4);
+        }
+
+        footer {
+            margin: 40px 0 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO CONTROLADO POR BOTÓN -->
+    <audio id="bgm" loop>
+        <source src="empanadasheng.mp3" type="audio/mpeg">
+    </audio>
+
+    <header>
+        TaoHeng canon
+    </header>
+
+    <h1>Dan Heng</h1>
+
+    <div class="shrine-box">
+        <p>
+            Amo a Dan Heng de Star Rail, amo a Dan Heng de Star Rail. Uno de los mejores personajes, de los primeros que llegaron al juego; si conociera a Dan Heng en persona, lo abrazaría, le pediría que me toque ... Al hombro ^_^ y me diga que todo estará bien, que es mi héroe y que siempre estará para mí. Quisiera vivir en el Expreso Astral, conocer a alguien y cuando finalmente le proponga matrimonio, que diga "sí", y en el momento que nos casemos, justo en la luna de miel, le presentaría a Dan Heng, y a él le diría "Dan Heng, este es el mejor momento de mi vida. Quiero que le hagas el amor a mi esposo." Y mirarles a los dos culminando el acto más bello, para así, el hijo que tenga mi esposo, sea de Dan Heng. :3
+        </p>
+
+        <button class="music-button" onclick="toggleMusic()">
+            ▶ Iniciar música
+        </button>
+    </div>
+
+    <div class="gif-container">
+        <img src="DHDancing.gif" alt="Dan Heng Dancing">
+    </div>
+
+    <footer>
+        Shrine dedicado con devoción ✧
+    </footer>
+
+    <script>
+        const audio = document.getElementById("bgm");
+        const button = document.querySelector(".music-button");
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                button.textContent = "⏸ Pausar música";
+            } else {
+                audio.pause();
+                button.textContent = "▶ Iniciar música";
+            }
+        }
+    </script>
+
+</body>
+</html>
